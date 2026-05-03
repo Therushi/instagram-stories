@@ -1,0 +1,52 @@
+<!-- src/app/story-viewer/story-viewer.html -->
+<div class="fixed inset-0 bg-black z-50 flex flex-col">
+
+  <!-- Progress bar -->
+  <div class="flex gap-1 px-2 pt-3 z-10">
+    @for (story of stories(); track story.id; let i = $index) {
+      <div class="flex-1 h-0.5 bg-white/30 rounded-full overflow-hidden">
+        @if (i < activeIndex()) {
+          <div class="h-full bg-white w-full"></div>
+        } @else if (i === activeIndex()) {
+          <div
+            class="h-full bg-white transition-none"
+            [style.width.%]="progress()"
+          ></div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Username -->
+  <div class="px-4 pt-2 pb-1 z-10">
+    <span class="text-white text-sm font-semibold drop-shadow">{{ currentStory.username }}</span>
+  </div>
+
+  <!-- Story image + tap zones -->
+  <div class="relative flex-1 overflow-hidden" (click)="onTap($event)">
+
+    <!-- Loading spinner -->
+    @if (!imageLoaded()) {
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-10 h-10 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
+      </div>
+    }
+
+    <img
+      [src]="currentStory.imageUrl"
+      [alt]="currentStory.username"
+      class="w-full h-full object-cover transition-opacity duration-300"
+      [class.opacity-0]="!imageLoaded()"
+      (load)="onImageLoad()"
+    />
+  </div>
+
+  <!-- Close button -->
+  <button
+    class="absolute top-6 right-4 z-20 text-white text-2xl leading-none p-1"
+    (click)="$event.stopPropagation(); close.emit()"
+  >
+    ✕
+  </button>
+
+</div>
