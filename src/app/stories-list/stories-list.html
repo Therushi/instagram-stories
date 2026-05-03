@@ -1,11 +1,10 @@
 <!-- src/app/stories-list/stories-list.html -->
 <div class="flex gap-4 overflow-x-auto px-4 py-3 scrollbar-none">
   @for (story of stories(); track story.id; let i = $index) {
-    <button
-      class="flex flex-col items-center gap-1 shrink-0"
-      (click)="storySelected.emit(i)"
-    >
-      <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600">
+    <button class="flex flex-col items-center gap-1 shrink-0" (click)="storySelected.emit(i)">
+      <div
+        class="w-16 h-16 rounded-full p-0.5 bg-linear-to-tr from-yellow-400 via-pink-500 to-purple-600"
+      >
         <img
           [src]="story.imageUrl"
           [alt]="story.username"
